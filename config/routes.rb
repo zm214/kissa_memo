@@ -1,4 +1,11 @@
 Rails.application.routes.draw do
+  get "cafes/index"
+  get "cafes/show"
+  get "cafes/new"
+  get "cafes/create"
+  get "cafes/edit"
+  get "cafes/update"
+  get "cafes/destroy"
   resources :users, only: [:new, :create] , path_names: { new: 'sign_up' }
   resource :session
   resources :passwords, param: :token

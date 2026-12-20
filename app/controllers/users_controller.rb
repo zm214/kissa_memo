@@ -10,7 +10,7 @@ allow_unauthenticated_access only: [:new, :create]
     if @user.save
       redirect_to new_session_path, notice: "ユーザー登録が完了しました！続けてログインしてください。"
     else
-      render :new, status :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
