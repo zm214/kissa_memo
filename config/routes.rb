@@ -1,14 +1,9 @@
 Rails.application.routes.draw do
-  get "cafes/index"
-  get "cafes/show"
-  get "cafes/new"
-  get "cafes/create"
-  get "cafes/edit"
-  get "cafes/update"
-  get "cafes/destroy"
+  
   resources :users, only: [:new, :create] , path_names: { new: 'sign_up' }
   resource :session
   resources :passwords, param: :token
+  resources :cafes
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
