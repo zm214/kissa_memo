@@ -1,0 +1,48 @@
+
+
+<%= form_with model: cafe do |f| %>
+ <div>
+  <%= f.label :name, "店名" %>
+  <%= f.text_field :name %>
+ </div>
+
+ <div>
+  <%= f.label :adress, "住所" %>
+  <%= f.text_field :adress %>
+ </div>
+
+ <div>
+  <%= f.label :area, "エリア" %>
+  <%= f.text_field :area %>
+ </div>
+
+ <div>
+  <%= f.label :bisiness_hours, "営業時間" %>
+  <%= f.text_field :bisiness_hours%>
+ </div>
+
+ <div>
+  <%= f.label :closed_days, "休業日" %>
+  <%= f.text_field :closed_days %>
+ </div>
+
+ <div>
+  <%= f.label :signature_menu, "看板メニュー" %>
+  <%= f.text_field :signature_menu %>
+ </div>
+
+ <div>
+  <%= f.label :description, "紹介文" %>
+  <%= f.text_area :description %>
+ </div>
+
+ <div>
+  <%= f.label :image, "写真" %>
+  <%= f.file_field :image, accept: "image/*" %>
+ </div>
+ 
+ <div>
+  <%= f.submit cafe.new_record? ? "登録する" : "更新する" %>
+ </div>
+  
+<% end %>
