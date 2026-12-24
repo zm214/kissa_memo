@@ -1,2 +1,30 @@
-<h1>Cafes#show</h1>
-<p>Find me in app/views/cafes/show.html.erb</p>
+
+<h1><%= @cafe.name %></h1>
+
+<% if cafe.image.attached? %>
+  <%= image_tag cafe.image.variant(resized_to_limit: [300, 200]), alt: cafe.name %>
+ <% else %>
+  <%= image_tag "20200501_noimage.jpg", size: "300x200", alt: "画像なし" %>
+ <% end %>
+
+ <p>住所：<%= @cafe.adress %></p>
+ <p>エリア：<%= @cafe.area %></p>
+ <p>営業時間：<%= @cafe.bisiness_hour.presence || "未登録" %></p>
+ <p>休業日：<%= @cafe.closed_days.presence || "未登録" %></p>
+ <p>看板メニュー：<%= @cafe.signature_menu || "未登録" %></p>
+ <p>紹介文：<%= @cafe.description %></p>
+ <p>投稿者：<%= @cafe.user.name %></p>
+ <p>投稿日：<%= @cafe.created_at.strftime('%Y/%m/%d') %></p>
+
+ <% if Current.user && @cafe.user == Current.user %>
+  <div>
+    <%= link_to "編集する", edit_cafe_path(@cafe) %> |
+    <%= button_to "削除する", cafe_path(@cafe), method: :delete, data: { turbo_confirm: "本当に削除しますか？" } %>
+  </div>
+ <% end %>
+
+
+
+ <div>
+  <%= link_to "一覧へ戻る", cafes_path %>
+</div>
