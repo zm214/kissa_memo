@@ -1,2 +1,20 @@
-<h1>Cafes#index</h1>
-<p>Find me in app/views/cafes/index.html.erb</p>
+<h1>喫茶店一覧</h1>
+
+<% @cafes.each do |cafe| %>
+<div>
+ <% if cafe.image.attached? %>
+  <%= image_tag cafe.image.variant(resized_to_limit: [300, 200]), alt: cafe.name %>
+ <% else %>
+  <%= image_tag "20200501_noimage.jpg", size: "300x200", alt: "画像なし" %>
+ <% end %>
+
+ <h2><%= link_to cafe.name, cafe_path(cafe) %></h2>  
+ <p>住所: <%= cafe.adress %></p>
+ <p>エリア: <%= cafe.area %></p>
+ <% if cafe.signature_menu.present? %>
+  <p>看板メニュー：<%= cafe.signature_menu %></p>
+ <% end %>
+ <p>投稿者：<%= cafe.user.name %></p>
+
+</div>
+<% end %>
