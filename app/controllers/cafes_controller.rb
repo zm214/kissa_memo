@@ -8,6 +8,8 @@ class CafesController < ApplicationController
   end
 
   def show
+    @reviews = @cafe.reviews.includes(:user).order(created_at: :desc)
+    @review = Review.new
   end
 
   def new

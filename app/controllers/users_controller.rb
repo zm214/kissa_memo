@@ -16,6 +16,6 @@ allow_unauthenticated_access only: [:new, :create]
 
  private
  def user_params
-  param.require(:user).permit(:name, :email_address, :password, :password_confirmation)
+  params.require(:user).permit(:name, :email_address, :password, :password_confirmation)
  end
 end
